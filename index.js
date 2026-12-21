@@ -301,9 +301,9 @@ async function startBot() {
         const buffer = await QRCode.toBuffer(text, { width: 500 });
         await sendReply({ image: buffer, caption: formatBox("🟣", "QR GENERATOR", "SUCCESS", [`🔗 *Data:* ${text}`]) });
       } else if (cmd === "short") {
+                if (!text.startsWith("http")) return sendReply("💡 *Mfano:* `.short link`");
         const { data } = await axios.get(["https://tinyurl", "com/api-create.php?url="].join(".") + encodeURIComponent(text));
         
-        const { data } = await axios.get(`https://tinyurl.com{encodeURIComponent(text)}`);
         await sendReply(formatBox("🟣", "URL SHORTENER", "TINYURL", [`🔗 *Link Fupi:* ${data}`]));
       } else if (cmd === "pp") {
         const quoted = msg.message?.extendedTextMessage?.contextInfo;
