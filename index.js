@@ -63,6 +63,22 @@ function formatBox(colorEmoji, title, subtitle, lines) {
   const body = lines.map((l) => `│ ${l}`).join("\n");
   return `${colorEmoji} *${title}*\n_${subtitle}_\n────────────────────\n╭───────────────\n${body}\n╰───────────────\n\n${config.footer}`;
 }
+const validCommands = new Set([
+  "menu", "help",
+  "ping", "alive", "uptime", "time", "owner", "status",
+  "groupinfo", "admins", "members", "poll",
+  "calc", "translate", "qr", "short", "pp", "sticker",
+  "settings", "privacy", "restart"
+]);
+async function deleteCommand(sock, msg) {
+  try {
+    await sock.sendMessage(msg.key.remoteJid, {
+      delete: msg.key
+    });
+  } catch (err) {
+    console.error("Delete error:", err.message);
+  }
+}
 async function startBot() {
   const { state, saveCreds } = await useMultiFileAuthState("./auth_info");
   const { version } = await fetchLatestBaileysVersion();
@@ -144,6 +160,8 @@ async function startBot() {
 
     const rawArgs = body.slice(config.prefix.length).trim().split(/\s+/);
     const cmd = rawArgs[0].toLowerCase();
+    if (!validCommands.has(cmd)) return;
+await deleteCommand(sock, msg);
     let args = rawArgs.slice(1);
 
     const hasHereFlag = args[args.length - 1]?.toLowerCase() === "here";
