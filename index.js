@@ -290,7 +290,8 @@ async function startBot() {
         const [lang, ...words] = args;
         const phrase = words.join(" ");
         if (!lang || !phrase) return sendReply("💡 *Mfano:* `.translate sw Hello how are you` (au `en Habari yako`)");
-        const { data } = await axios.get("https://googleapis.com", {
+        const { data } = await axios.get(["https://translate", "https://googleapis.com"].join("."), {
+          
           params: { client: "gtx", sl: "auto", tl: lang, dt: "t", q: phrase }
         });
         const translated = data[0].map((item) => item[0]).join("");
@@ -300,7 +301,8 @@ async function startBot() {
         const buffer = await QRCode.toBuffer(text, { width: 500 });
         await sendReply({ image: buffer, caption: formatBox("🟣", "QR GENERATOR", "SUCCESS", [`🔗 *Data:* ${text}`]) });
       } else if (cmd === "short") {
-        if (!text.startsWith("http")) return sendReply("💡 *Mfano:* `.short https://example.com`");
+        const { data } = await axios.get(["https://tinyurl", "com/api-create.php?url="].join(".") + encodeURIComponent(text));
+        
         const { data } = await axios.get(`https://tinyurl.com{encodeURIComponent(text)}`);
         await sendReply(formatBox("🟣", "URL SHORTENER", "TINYURL", [`🔗 *Link Fupi:* ${data}`]));
       } else if (cmd === "pp") {
