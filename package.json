@@ -1,0 +1,23 @@
+{
+  "name": "omyraj-bot",
+  "version": "2.0.0",
+  "description": "OMYRAJ BOT - WhatsApp Multi-Device Bot",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.2.4",
+    "axios": "^1.7.9",
+    "express": "^4.21.2",
+    "mathjs": "^14.0.0",
+    "node-cache": "^5.1.2",
+    "pino": "^9.6.0",
+    "qrcode": "^1.5.4",
+    "wa-sticker-formatter": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
